@@ -1,6 +1,6 @@
 # IoT Lab Programs — ESP32 DevKit
 
-12 programs in the order of **IOTLab_ProgramsFinal.docx**. Open the program README for a copyable code block, wiring, libraries and expected output; open the .ino to copy/download the Arduino sketch. Use as a study reference and during the exam only if permitted.
+A collection of 12 IoT experiments for the ESP32 DevKit. Each program includes an Arduino sketch, pin connections, library requirements and expected output.
 
 ## Programs
 
@@ -23,26 +23,22 @@
 
 1. [Arduino IDE](https://www.arduino.cc/en/software) → install.
 2. File → Preferences → Additional Boards Manager URLs: `https://dl.espressif.com/dl/package_esp32_index.json`.
-3. Tools → Board → Boards Manager → install **esp32 by Espressif Systems**. Select **ESP32 Dev Module** for a classic ESP32 DevKit, or the exact board your instructor specifies.
+3. Tools → Board → Boards Manager → install **esp32 by Espressif Systems**. Select **ESP32 Dev Module** for a classic ESP32 DevKit, or select the board that matches your hardware.
 4. Use a data USB cable and select Tools → Port → COMx. Open Library Manager to install the libraries required by programs 5, 8 and 12. Install dependencies when prompted. Use a current compatible ESP32 core (analogWrite is supported).
 5. Open the .ino (its folder name matches the file), verify, upload and use the listed Serial Monitor baud rate.
 
 ## COM port missing? (Windows)
 
-- **CP210x**: [Silicon Labs CP210x Universal Windows Driver](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads). This is likely the driver you remember, but check Device Manager first.
+- **CP210x**: [Silicon Labs CP210x Universal Windows Driver](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads). Check Device Manager to identify the USB bridge.
 - **CH340/CH341**: [WCH official Windows driver](https://www.wch.cn/downloads/CH341SER_EXE.html), only if kit uses that USB chip.
 - Unplug, use a known data cable, try another USB port, open Device Manager → Ports (COM & LPT) or Other devices, identify the USB bridge, install matching official driver, reconnect and reopen IDE.
 - If the port appears but upload hangs on Connecting..., try holding BOOT while upload connects, then release. If needed tap EN afterward. Close other serial monitors.
 
 ## Important kit differences
 
-This manual mixes Uno D-pin numbers and ESP32 GPIO labels. GPIO6–11 are ordinarily reserved for classic ESP32 flash; GPIO1/3 are serial. The sketches intentionally remap unsafe/default Uno pins. These are **suggested GPIOs**, not a verified fixed kit header map. Match jumper wires to the constants and your kit labels. Confirm with instructor before changing connections; never connect 5V signals directly to ESP32 GPIO. Turn power off before rewiring, share grounds and use resistors for external LEDs. Assume active-high LED channels; if kit LEDs are active-low invert their ON/OFF levels (and PWM duty). Programs 4 and 9 require 6 and 5 independently accessible channels; do not claim full output with fewer.
+This manual mixes Uno D-pin numbers and ESP32 GPIO labels. GPIO6–11 are ordinarily reserved for classic ESP32 flash; GPIO1/3 are serial. The sketches intentionally remap unsafe/default Uno pins. These are **suggested GPIOs**, not a verified fixed kit header map. Match jumper wires to the constants and your kit labels. Verify the hardware pinout before changing connections; never connect 5V signals directly to ESP32 GPIO. Turn power off before rewiring, share grounds and use resistors for external LEDs. Assume active-high LED channels; if kit LEDs are active-low invert their ON/OFF levels (and PWM duty). Programs 4 and 9 require 6 and 5 independently accessible channels; a reduced-channel demonstration is not equivalent to the full experiment.
 
 Program 8 is SPI TFT (ST7735-type, as indicated in kit/reference notes); the manual's I2C 16x2 alternative is also documented. Program 4's conflicting two-LED table is covered as an optional reduced demonstration. Libraries and hardware are not physically tested; expected outputs are examples.
-
-## Exam revision
-
-[One-page memory guide](REVISION.md)
 
 ## Sources
 
